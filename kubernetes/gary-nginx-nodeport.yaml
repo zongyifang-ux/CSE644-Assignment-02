@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-08-11T22:09:59Z"
+  labels:
+    app: gary-nginx
+  name: gary-nginx-nodeport
+  namespace: default
+  resourceVersion: "14255"
+  uid: 26feadd5-27c2-4c08-a5a6-256bdc1dbc07
+spec:
+  clusterIP: 10.96.225.221
+  clusterIPs:
+  - 10.96.225.221
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30172
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: gary-nginx
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

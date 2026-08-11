@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+  creationTimestamp: "2026-08-11T21:57:57Z"
+  generation: 4
+  labels:
+    app: gary-python
+  name: gary-python
+  namespace: default
+  resourceVersion: "15512"
+  uid: 3500a096-e86f-4a94-9a28-524110081d3a
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: gary-python
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: gary-python
+    spec:
+      containers:
+      - env:
+        - name: APP_MESSAGE
+          valueFrom:
+            configMapKeyRef:
+              key: APP_MESSAGE
+              name: app-config
+        - name: APP_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: APP_SECRET
+              name: app-secret
+        image: garyfang1234/gary-python-web:v1
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: 8888
+          timeoutSeconds: 1
+        name: gary-python-web
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          successThreshold: 1
+          tcpSocket:
+            port: 8888
+          timeoutSeconds: 1
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-08-11T21:58:00Z"
+    lastUpdateTime: "2026-08-11T21:58:00Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-08-11T21:57:57Z"
+    lastUpdateTime: "2026-08-11T22:19:02Z"
+    message: ReplicaSet "gary-python-769c794d58" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 4
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

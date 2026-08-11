@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-08-11T21:55:19Z"
+  labels:
+    app: gary-nginx
+  name: gary-nginx-service
+  namespace: default
+  resourceVersion: "12732"
+  uid: a89a15c5-6674-4683-a9a6-0c66ea95dfb0
+spec:
+  clusterIP: 10.96.29.225
+  clusterIPs:
+  - 10.96.29.225
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: gary-nginx
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

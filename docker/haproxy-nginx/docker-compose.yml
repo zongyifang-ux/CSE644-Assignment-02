@@ -1,0 +1,24 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: proxy-nginx
+    volumes:
+      - ./nginx/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - proxy-network
+
+  haproxy:
+    image: haproxy:latest
+    container_name: haproxy
+    ports:
+      - "8081:80"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - nginx
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    driver: bridge

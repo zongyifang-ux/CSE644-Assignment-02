@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-08-11T22:10:32Z"
+  finalizers:
+  - service.kubernetes.io/load-balancer-cleanup
+  labels:
+    app: gary-nginx
+  name: gary-nginx-loadbalancer
+  namespace: default
+  resourceVersion: "14322"
+  uid: 2ad66ff9-0a40-46c4-91d1-098cc5bf851e
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 10.96.222.129
+  clusterIPs:
+  - 10.96.222.129
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 32487
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: gary-nginx
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer:
+    ingress:
+    - ip: 172.21.0.5
+      ipMode: Proxy
+      ports:
+      - port: 80
+        protocol: TCP

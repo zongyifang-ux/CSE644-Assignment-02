@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-08-11T21:58:25Z"
+  labels:
+    app: gary-python
+  name: gary-python-service
+  namespace: default
+  resourceVersion: "13068"
+  uid: 5975b3ce-fed8-4199-96bd-7a3c21712440
+spec:
+  clusterIP: 10.96.43.225
+  clusterIPs:
+  - 10.96.43.225
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - port: 8888
+    protocol: TCP
+    targetPort: 8888
+  selector:
+    app: gary-python
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
